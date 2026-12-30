@@ -1,68 +1,35 @@
-# Anchor - FFXI Windower Addon
+> [!CAUTION]
+> # 🛑 DO NOT CONTACT ME IN GAME ABOUT THIRD-PARTY CONTENT OR ADD-ONS 🛑
+> **This means no tells, no party chat, no linkshell chat. Do not bring it up in game at all.**
 
-A Windower addon for Final Fantasy XI that filters incoming packet data to modify visual display elements.
+# Anchor
 
-## Overview
+A Windower 4 addon for Final Fantasy XI that stops enemy attacks from knocking you back.
 
-Anchor is a packet filtering addon that intercepts and modifies specific network packets from the FFXI game server. It targets packets containing positioning or status information and selectively clears certain bits to hide or modify visual elements in the game.
-
-## Features
-
-- **Real-time Packet Filtering**: Intercepts incoming 0x28 packets with category 11 data
-- **Bit Manipulation**: Custom bit manipulation functions for precise data modification
-- **Selective Processing**: Processes multiple targets within each packet
-- **Conditional Logic**: Adjusts processing based on packet flags
+**Version:** 1.1 · **Author:** Seth VanHeulen (Acacia@Odin)
 
 ## Installation
 
-1. Download `anchor.lua`
-2. Place it in your Windower `addons/anchor/` directory
-3. Load the addon in-game with: `//lua load anchor`
+1. Put `anchor.lua` in `Windower/addons/anchor/`.
+2. In game: `//lua load anchor`
+3. To load it every time, add `lua load anchor` to `Windower/scripts/init.txt`.
 
 ## Usage
 
-The addon runs automatically once loaded. It will:
-- Monitor incoming game packets
-- Filter specific packet types (0x28, category 11)
-- Modify packet data to hide certain visual elements
-- Process the modified data seamlessly
+There's nothing to set up and there are no commands. Anchor works while it's loaded; `//lua unload anchor` turns it off.
 
-## Commands
+## How it works
 
-- `//anchor` - Basic addon command (no specific commands implemented)
+When a monster uses a TP move, the game sends an action packet (0x28, category 11). For each target in that packet, Anchor clears the three bits that hold the knockback, then passes the rest along unchanged. It only edits what your own game receives and sends nothing to the server.
 
-## Technical Details
+## Changes in this copy
 
-- **Packet ID**: 0x28 (incoming chunks)
-- **Target Category**: 11 (likely player/enemy positioning data)
-- **Bit Operations**: Clears 3 bits at calculated positions for each target
-- **Position Calculation**: Dynamic positioning based on packet flags
-
-## Version History
-
-- **v1.0.3** - Current version with bug fixes for nil value handling
-- Fixed arithmetic errors in bit manipulation functions
-- Added nil checks for safer packet processing
-
-## Requirements
-
-- Final Fantasy XI
-- Windower 4
-- Lua runtime environment
+- Checks for missing data, so a short packet no longer causes an error.
 
 ## License
 
-This program is free software: you can redistribute it and/or modify it under the terms of the GNU Lesser General Public License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version.
-
-## Author
-
-Seth VanHeulen (Acacia@Odin)
+GNU Lesser General Public License, version 3 or later.
 
 ## Disclaimer
 
-This addon modifies game packet data. Use at your own risk and ensure compliance with game terms of service. The author is not responsible for any issues that may arise from using this addon.
-
-## Support
-
-For issues or questions, please check the Windower community forums or FFXI addon development resources.# Anchor
-Stops players in FFXI from being knocked back by enemy attacks. 
+This addon changes game packet data. Use it at your own risk.
